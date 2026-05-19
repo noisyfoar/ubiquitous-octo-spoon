@@ -1,0 +1,40 @@
+@model IEnumerable<FileAdminPanel.Models.Build>
+
+@{
+    ViewData["Title"] = "Сборки";
+}
+
+<h1>Сборки</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Создать новую сборку</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Name)</th>
+            <th>@Html.DisplayNameFor(model => model.VersionTag)</th>
+            <th>@Html.DisplayNameFor(model => model.User.Username)</th>
+            <th>@Html.DisplayNameFor(model => model.IsPublished)</th>
+            <th>@Html.DisplayNameFor(model => model.CreatedAt)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.Name)</td>
+            <td>@Html.DisplayFor(modelItem => item.VersionTag)</td>
+            <td>@Html.DisplayFor(modelItem => item.User.Username)</td>
+            <td>@Html.DisplayFor(modelItem => item.IsPublished)</td>
+            <td>@Html.DisplayFor(modelItem => item.CreatedAt)</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Изменить</a>
+                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Детали</a>
+                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Удалить</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
