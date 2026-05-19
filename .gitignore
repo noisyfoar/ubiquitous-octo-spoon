@@ -1,0 +1,63 @@
+```
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+build/
+bld/
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio 2015/2017 cache/options directory
+.vs/
+*.VC.db
+*.VC.VC.opendb
+
+# User-specific files
+*.user
+*.userosscache
+*.suo
+*.lock
+*.code-workspace
+
+# Build results
+*.dll
+*.exe
+*.pdb
+*.mdb
+*.exe.config
+*.userprefs
+
+# Others
+*.log
+[Nn]uget.packages
+project.lock.json
+project.assets.json
+
+# Visual Studio Code
+.vscode/
+
+# Environment
+.env
+.env.local
+*.env.*
+
+# OS generated files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Icon?
+desktop.ini
+
+# Testing
+coverage/
+*.cover
+*.log
+
+# Temporary folders
+temp/
+tmp/
+```

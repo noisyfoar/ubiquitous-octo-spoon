@@ -1,0 +1,64 @@
+@model FileAdminPanel.Models.DistributableFile
+
+@{
+    ViewData["Title"] = "Детали файла";
+}
+
+<h1>Детали файла</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">updateTo</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.updateTo)</dd>
+
+        <dt class="col-sm-3">localPath</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.localPath)</dd>
+
+        <dt class="col-sm-3">version</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.version)</dd>
+
+        <dt class="col-sm-3">fileSize</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.fileSize) байт</dd>
+
+        <dt class="col-sm-3">lastModified</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.lastModified)</dd>
+
+        <dt class="col-sm-3">Модуль</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Module.Name)</dd>
+    </dl>
+</div>
+
+<h3>Условия обновления:</h3>
+@if (Model.Conditions != null && Model.Conditions.Any())
+{
+    <table class="table table-sm">
+        <thead>
+            <tr>
+                <th>conditionName</th>
+                <th>type</th>
+                <th>checksumType</th>
+                <th>checksum</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var cond in Model.Conditions)
+        {
+            <tr>
+                <td>@cond.conditionName</td>
+                <td>@cond.type</td>
+                <td>@cond.checksumType</td>
+                <td>@cond.checksum</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Нет условий для этого файла.</p>
+}
+
+<div>
+    <a asp-action="Index" class="btn btn-secondary">Назад к списку</a>
+</div>

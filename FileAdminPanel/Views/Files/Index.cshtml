@@ -1,0 +1,41 @@
+@model IEnumerable<FileAdminPanel.Models.DistributableFile>
+
+@{
+    ViewData["Title"] = "Файлы";
+}
+
+<h1>Файлы</h1>
+
+@if (ViewBag.ModuleName != null)
+{
+    <h3>Модуль: @ViewBag.ModuleName</h3>
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.updateTo)</th>
+            <th>@Html.DisplayNameFor(model => model.version)</th>
+            <th>@Html.DisplayNameFor(model => model.fileSize)</th>
+            <th>@Html.DisplayNameFor(model => model.lastModified)</th>
+            <th>@Html.DisplayNameFor(model => model.Module)</th>
+            <th>Условий</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.updateTo)</td>
+            <td>@Html.DisplayFor(modelItem => item.version)</td>
+            <td>@Html.DisplayFor(modelItem => item.fileSize)</td>
+            <td>@Html.DisplayFor(modelItem => item.lastModified)</td>
+            <td>@Html.DisplayFor(modelItem => item.Module.Name)</td>
+            <td>@item.Conditions.Count()</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Детали</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

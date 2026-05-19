@@ -1,0 +1,52 @@
+@model FileAdminPanel.Models.Module
+
+@{
+    ViewData["Title"] = "Детали модуля";
+}
+
+<h1>Детали модуля</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Name)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Name)</dd>
+        <dt class="col-sm-2">@Html.DisplayNameFor(model => model.Description)</dt>
+        <dd class="col-sm-10">@Html.DisplayFor(model => model.Description)</dd>
+    </dl>
+</div>
+
+<h3>Файлы в этом модуле:</h3>
+@if (Model.Files != null && Model.Files.Any())
+{
+    <table class="table table-sm">
+        <thead>
+            <tr>
+                <th>updateTo</th>
+                <th>version</th>
+                <th>fileSize</th>
+                <th>lastModified</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var file in Model.Files)
+        {
+            <tr>
+                <td>@file.updateTo</td>
+                <td>@file.version</td>
+                <td>@file.fileSize</td>
+                <td>@file.lastModified</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Нет файлов в этом модуле.</p>
+}
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Изменить</a>
+    <a asp-action="Index" class="btn btn-secondary">Назад к списку</a>
+</div>
